@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "XOlYDizCMSI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\jesus\\Desktop\\MiProyectoMvc\\MiProyectoMvc.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\jesus\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

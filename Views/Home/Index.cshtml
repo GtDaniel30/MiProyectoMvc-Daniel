@@ -1,0 +1,67 @@
+@model MiProyectoMvc.Models.PokemonPageViewModel
+
+@{
+    ViewData["Title"] = "PokeSearch";
+}
+
+<section class="hero">
+    <div class="hero-copy">
+        <h1>PokeSearch</h1>
+        <p class="hero-text">
+            Busca un Pokemon por nombre y consulta sus datos principales.
+        </p>
+
+        <form asp-action="Index" asp-controller="Home" method="get" class="pokemon-search">
+            <label for="search" class="form-label">Buscar Pokemon por nombre</label>
+            <div class="search-row">
+                <input id="search" name="search" value="@Model.SearchTerm" class="form-control search-input" placeholder="pikachu" data-autofocus />
+                <button type="submit" class="btn btn-warning search-button">Buscar</button>
+            </div>
+        </form>
+    </div>
+
+    @if (Model.FeaturedPokemon is not null)
+    {
+        <article class="featured-card">
+            <span class="pokemon-number">#@Model.FeaturedPokemon.Id</span>
+            <img src="@Model.FeaturedPokemon.ImageUrl" alt="Imagen de @Model.FeaturedPokemon.Name" class="featured-image" />
+            <h2>@Model.FeaturedPokemon.Name</h2>
+            <div class="badge-row">
+                @foreach (var type in Model.FeaturedPokemon.Types)
+                {
+                    <span class="pokemon-badge">@type</span>
+                }
+            </div>
+
+            <dl class="pokemon-stats">
+                <div>
+                    <dt>Altura</dt>
+                    <dd>@Model.FeaturedPokemon.Height</dd>
+                </div>
+                <div>
+                    <dt>Peso</dt>
+                    <dd>@Model.FeaturedPokemon.Weight</dd>
+                </div>
+                <div>
+                    <dt>Experiencia</dt>
+                    <dd>@Model.FeaturedPokemon.BaseExperience</dd>
+                </div>
+            </dl>
+
+            <p class="ability-title">Habilidades</p>
+            <ul class="ability-list">
+                @foreach (var ability in Model.FeaturedPokemon.Abilities)
+                {
+                    <li>@ability</li>
+                }
+            </ul>
+        </article>
+    }
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+{
+    <div class="alert alert-warning mt-4" role="alert">
+        @Model.ErrorMessage
+    </div>
+}
